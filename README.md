@@ -47,29 +47,41 @@ to freeze or resume it at any point.
 
 ## Physics
 
-With initial conditions `x(0) = 0`, `y(0) = 0`, `vx(0) = u·cos(θ)`,
-`vy(0) = u·sin(θ)`:
+With initial conditions:
+
+$$
+x(0) = 0, \quad y(0) = 0, \quad v_{x}(0) = u\cos(\theta), \quad v_{y}(0) = u\sin(\theta)
+$$
 
 **No drag** (closed form):
 
-```
-x(t) = vx0 * t
-y(t) = vy0 * t - 0.5 * g * t^2
-```
+$$
+x(t) = v_{x0}\,t
+$$
 
-**Linear drag** (drag force = `-(m/τ) * v`, closed form):
+$$
+y(t) = v_{y0}\,t - \frac{1}{2}g\,t^{2}
+$$
 
-```
-x(t) = u·cos(θ) * τ * (1 - exp(-t/τ))
-y(t) = τ * (u·sin(θ) + g·τ) * (1 - exp(-t/τ)) - g·τ·t
-```
+**Linear drag** (drag force $= -\dfrac{m}{\tau}v$, closed form):
+
+$$
+x(t) = u\cos(\theta)\,\tau\left(1 - e^{-t/\tau}\right)
+$$
+
+$$
+y(t) = \tau\big(u\sin(\theta) + g\tau\big)\left(1 - e^{-t/\tau}\right) - g\,\tau\,t
+$$
 
 **Quadratic drag** (numerical):
 
-```
-x'' = -k * v * x'
-y'' = -g - k * v * y'      where v = sqrt(x'^2 + y'^2)
-```
+$$
+x'' = -k\,v\,x'
+$$
+
+$$
+y'' = -g - k\,v\,y', \quad \text{where } v = \sqrt{(x')^{2} + (y')^{2}}
+$$
 
 ## License
 
