@@ -12,6 +12,14 @@ All three trajectories are animated together against real elapsed time, so
 you can see which one lands first, along with live height-vs-time and
 speed-vs-time plots and a results table (range, max height, time of flight).
 
+## Output
+
+![Projectile motion simulator demo](assets/demo.gif)
+
+*All three drag models launched at the same speed and angle (u=20 m/s,
+θ=45°), animated together in real time. No drag flies farthest and lands
+last; quadratic drag falls behind first.*
+
 ## Features
 
 - Live animated trajectory, height, and speed plots, synced to a shared clock
