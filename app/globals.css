@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-model-nodrag: var(--model-nodrag);
+  --color-model-linear: var(--model-linear);
+  --color-model-quadratic: var(--model-quadratic);
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+}
+
+:root {
+  --background: #0e1319;
+  --surface: #141b23;
+  --surface-raised: #1b242e;
+  --foreground: #e9eef3;
+  --muted: #8d9aa8;
+  --border: #24303c;
+  --model-nodrag: #ffa24a;
+  --model-linear: #6aa9ff;
+  --model-quadratic: #2bd4a8;
+  --chart-grid: rgba(148, 165, 182, 0.1);
+  --chart-axis: #2c3946;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--background);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--model-linear) 35%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+/* Range inputs styled as instrument sliders */
+.lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.lab-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--foreground) 0%,
+    var(--foreground) var(--fill, 0%),
+    var(--border) var(--fill, 0%),
+    var(--border) 100%
+  );
+}
+
+.lab-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.lab-slider::-moz-range-progress {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--foreground);
+}
+
+.lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--foreground);
+  border: 2px solid var(--background);
+  box-shadow: 0 0 0 1px var(--muted);
+  transition: transform 120ms ease;
+}
+
+.lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--foreground);
+  border: 2px solid var(--background);
+  box-shadow: 0 0 0 1px var(--muted);
+}
+
+.lab-slider:hover::-webkit-slider-thumb,
+.lab-slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.lab-slider:focus-visible {
+  outline: none;
+}
+
+.lab-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--muted), 0 0 0 3px var(--background), 0 0 0 5px var(--foreground);
+}
+
+.lab-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 1px var(--muted), 0 0 0 3px var(--background), 0 0 0 5px var(--foreground);
+}
+
+.lab-slider.slider-slim::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--foreground) 55%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 55%, transparent) var(--fill, 0%),
+    var(--border) var(--fill, 0%),
+    var(--border) 100%
+  );
+}
+
+input[type="number"].value-field::-webkit-inner-spin-button,
+input[type="number"].value-field::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"].value-field {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
