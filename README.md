@@ -1,96 +1,86 @@
 # Projectile Motion Simulator
 
-An interactive, animated simulator comparing projectile motion under three
-different drag models:
+Compare how a projectile flies with no drag, linear drag and quadratic drag. All three launch together, so you can see how air resistance changes range, height and flight time.
 
-- **No drag** — closed-form parabolic trajectory
-- **Linear drag** — drag force proportional to velocity (closed-form solution)
-- **Quadratic drag** — drag force proportional to velocity squared (solved
-  numerically with `scipy.integrate.solve_ivp`)
+It comes in two versions: a **web app** (Next.js, React, TypeScript) and a **Python desktop app** (Matplotlib).
 
-All three trajectories are animated together against real elapsed time, so
-you can see which one lands first, along with live height-vs-time and
-speed-vs-time plots and a results table (range, max height, time of flight).
+![Python version of the projectile motion simulator](assets/demo.gif)
 
-## Output
-
-![Projectile motion simulator demo](assets/demo.gif)
-
-*All three drag models launched at the same speed and angle (u=20 m/s,
-θ=45°), animated together in real time. No drag flies farthest and lands
-last; quadratic drag falls behind first.*
+*Python version: u = 20 m/s, θ = 45°.*
 
 ## Features
 
-- Live animated trajectory, height, and speed plots, synced to a shared clock
-- Editable initial conditions: launch speed (`u`), launch angle (`θ`),
-  linear-drag time constant (`τ`), and quadratic-drag coefficient (`k`)
-- Play/Pause control, with the animation holding briefly at the end of each
-  flight before looping
-- Dark theme UI
-- Optional [Numba](https://numba.pydata.org/) JIT-acceleration for the
-  quadratic-drag ODE, with automatic fallback to plain Python if Numba isn't
-  installed
+- Animated trajectories for all three drag models
+- Height vs time and speed vs time plots
+- Range, maximum height and flight time for each model
+- Adjustable launch speed, angle and drag values
+- Play and pause
+- Web app: sliders and four quick setups (Baseline, Heavy drag, Long lob, Low & fast)
 
-## Requirements
+## Run the web app
 
-- Python 3.9+
-- See `requirements.txt`
+Needs Node.js 20.9 or newer and [pnpm](https://pnpm.io/).
 
-## Setup
+```bash
+pnpm install
+pnpm dev
+```
+
+Then open http://localhost:3000.
+
+## Run the Python app
+
+Needs Python 3.9 or newer.
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Usage
-
-```bash
 python projectile.py
 ```
 
-Type new values for `u`, `θ`, `τ`, and `k` into the text boxes and
-click **Run** to recompute and replay the animation. Click **Pause**/**Play**
-to freeze or resume it at any point.
+Enter new values and click **Run**. Numba speeds up the quadratic drag calculation, and the script still works without it.
+
+## Parameters
+
+| Symbol | Meaning | Default | Web app range |
+|---|---|---|---|
+| u | Launch speed (m/s) | 20 | 5 to 60 |
+| θ | Launch angle (degrees) | 45 | 5 to 85 |
+| τ | Linear drag time constant (s) | 2 | 0.2 to 10 |
+| k | Quadratic drag coefficient (1/m) | 0.02 | 0.001 to 0.2 |
+
+A smaller τ or a larger k means stronger drag. Gravity is fixed at g = 9.8 m/s².
 
 ## Physics
 
-With initial conditions:
+The projectile starts at the origin with velocity components $v_{x0} = u\cos\theta$ and $v_{y0} = u\sin\theta$.
 
-$$
-x(0) = 0, \quad y(0) = 0, \quad v_{x}(0) = u\cos(\theta), \quad v_{y}(0) = u\sin(\theta)
-$$
+**No drag** (exact solution)
 
-**No drag** (closed form):
+$$x(t) = v_{x0}t, \qquad y(t) = v_{y0}t - \tfrac{1}{2}gt^2$$
 
-$$
-x(t) = v_{x0}\,t
-$$
+**Linear drag** (exact solution)
 
-$$
-y(t) = v_{y0}\,t - \frac{1}{2}g\,t^{2}
-$$
+$$x(t) = v_{x0}\tau\left(1 - e^{-t/\tau}\right)$$
 
-**Linear drag** (drag force $= -\dfrac{m}{\tau}v$, closed form):
+$$y(t) = \tau\left(v_{y0} + g\tau\right)\left(1 - e^{-t/\tau}\right) - g\tau t$$
 
-$$
-x(t) = u\cos(\theta)\,\tau\left(1 - e^{-t/\tau}\right)
-$$
+The landing time is found numerically.
 
-$$
-y(t) = \tau\big(u\sin(\theta) + g\tau\big)\left(1 - e^{-t/\tau}\right) - g\,\tau\,t
-$$
+**Quadratic drag** (numerical solution)
 
-**Quadratic drag** (numerical):
+$$\ddot{x} = -kv\dot{x}, \qquad \ddot{y} = -g - kv\dot{y}, \qquad v = \sqrt{\dot{x}^2 + \dot{y}^2}$$
 
-$$
-x'' = -k\,v\,x'
-$$
+The Python app uses SciPy's `DOP853` solver. The web app uses fourth-order Runge-Kutta (RK4).
 
-$$
-y'' = -g - k\,v\,y', \quad \text{where } v = \sqrt{(x')^{2} + (y')^{2}}
-$$
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `projectile.py` | Python app |
+| `app/` | Web page, layout and styles |
+| `components/` | Controls, plots and results |
+| `lib/physics.ts` | Web app physics |
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
